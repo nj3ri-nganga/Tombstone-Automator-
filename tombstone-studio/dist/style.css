@@ -22,3 +22,7 @@
 }
 
 .tag-word{width:130.05px;max-width:100%;font-size:0;line-height:0;display:block}.tag-word img{display:block;width:100%;height:auto;object-fit:contain}
+
+.image-viewer{max-width:900px;max-height:90vh;overflow:auto}.image-viewer-stage{display:flex;justify-content:center;align-items:flex-start;overflow:auto;background:#e9ede7;padding:24px;max-height:70vh}.image-viewer-stage img{display:block;max-width:none;height:auto;box-shadow:0 6px 20px #102a3525}.deal-actions{flex-wrap:wrap}
+
+.batch-label{margin:0;font-size:12px;white-space:nowrap}.batch-label select{margin-top:4px;padding:8px}.tombstone-review{display:grid;grid-template-columns:minmax(140px,1fr) minmax(140px,1fr);gap:12px;max-height:50vh}.tombstone-review #tombstoneImportList{overflow:auto;border:1px solid var(--line)}.tombstone-review .import-row{gap:8px}.tombstone-review .tombstone-select{width:auto;margin:0;flex:none}.tombstone-review .text-button{text-align:left;white-space:normal}.review-image{overflow:auto;background:#edf1ec;display:flex;justify-content:center;align-items:flex-start;padding:10px}.review-image img{display:block;width:100%;height:auto;object-fit:contain}

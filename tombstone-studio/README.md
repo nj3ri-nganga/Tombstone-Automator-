@@ -1,6 +1,6 @@
 # Tombstone Studio
 
-A private, buildless browser application for creating consistent TAG transaction tombstones.
+A private cloud-backed application for creating consistent TAG transaction tombstones.
 
 ## Build
 
@@ -14,7 +14,7 @@ Install dependencies with `npm ci`, then run `npx esbuild app-source.js --bundle
 - Saved deals, duplication, local persistence, JSON workspace backup and restore. Saved deals have no application-imposed count limit and are displayed in pages of 30. Backups have no fixed file-size limit; large files remain subject to browser memory and storage availability.
 - Per-deal logo/font sizes, alignment, horizontal/vertical offsets, 2-pixel nudges, section spacing, preview-only guides, reset and up to 20 reusable layout presets. Layouts survive saving, duplication and backup/restore. Company library settings stay unchanged.
 - Frame overflow blocks export; possible element overlap produces a review warning.
-- Browser-local IndexedDB storage (with legacy localStorage migration and a small-workspace fallback): no shared database or cross-device sync. Browser storage is finite, may be cleared or evicted, and varies by browser and device; there is no guarantee of unlimited storage. Backups are essential. Default sample companies and footer typography are placeholders, not approved logo assets.
+- Cloud workspace stored in account-scoped R2 objects, with browser-local legacy migration on first open and downloadable backups. The first device with existing work initializes an empty cloud workspace; other devices load the cloud workspace. Changes from an outdated device are rejected to prevent overwrites. Browser data and cloud data are not automatically merged. Cloud storage and request limits still apply; keep independent backups. Default sample companies and footer typography are placeholders, not approved logo assets.
 - The original border PNG is embedded unchanged in border-asset.js. Artwork uses its exact 459 × 609 canvas; saved content positions are mapped uniformly from the previous 480 × 600 layout coordinates without stretching logos.
 - Text overflow blocks export. Browser measurement controls wrapping; uploaded logos keep proportions.
 

@@ -51,3 +51,12 @@ export async function readWorkbookImages(bytes,sheetName,logoColumn=null){
  }
  return result;
 }
+// Read titles without expanding every embedded image through the spreadsheet parser.
+export async function readTombstoneTitles(bytes,sheetName){
+ const zip=await JSZip.loadAsync(bytes),wb=await docAt(zip,'xl/workbook.xml'),rels=await relsAt(zip,'xl/workbook.xml');
+ const sheet=tags(wb,'sheet').find(s=>s.getAttribute('name').toLowerCase()===sheetName.toLowerCase());
+ if(!sheet)throw Error('The workbook needs a Tombstone Listing sheet.');
+ const doc=await docAt(zip,rels.get(sheet.getAttribute('r:id'))),strings=tags(await docAt(zip,'xl/sharedStrings.xml'),'si').map(si=>tags(si,'t').map(t=>t.textContent).join(''));
+ const titles=new Map(),fallback=new Map();for(const cell of tags(doc,'c')){const ref=cell.getAttribute('r')||'',col=columnOf(ref);if(col!==4&&col!==5)continue;const row=Number(ref.match(/\d+$/)?.[0])-1;const val=tags(cell,'v')[0]?.textContent||tags(cell,'t')[0]?.textContent||'';const text=cell.getAttribute('t')==='s'?strings[Number(val)]||'':val;if(!text)continue;(col===5?titles:fallback).set(row,text.trim());}
+ for(const [row,name] of fallback)if(!titles.has(row))titles.set(row,name);return {sheetName:sheet.getAttribute('name'),titles};
+}

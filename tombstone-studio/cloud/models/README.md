@@ -1,0 +1,1 @@
+Real-ESRGAN general x4v3 ONNX model, BSD 3-Clause, by Xintao Wang et al.; ONNX conversion published by Saimon8420. Source: https://huggingface.co/Saimon8420/realesr-general-x4v3-web . Uncompressed SHA-256: 09b757accd747d7e423c1d352b3e8f23e77cc5742d04bae958d4eb8082b76fa4. See REAL_ESRGAN_LICENSE.txt.
